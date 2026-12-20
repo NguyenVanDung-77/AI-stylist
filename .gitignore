@@ -35,3 +35,9 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+
+# Project documentation
+/docs/
+/planning_docs/
+/frontend/README.md
