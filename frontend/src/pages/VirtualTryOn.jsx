@@ -5,7 +5,7 @@ import { Camera, Check, ImagePlus, Loader, Sparkles, Wand2 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n/I18nContext';
 
-const API_URL = 'http://localhost:5000';
+const API_URL = 'https://site--ai-stylist-backend--2dnl9v6txccw.code.run';
 function normalizeCategory(category = '') {
     return String(category)
         .normalize('NFD')

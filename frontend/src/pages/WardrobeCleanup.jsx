@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-const API = 'http://localhost:5000/api';
+const API = 'https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api';
 
 const priorityStyles = {
     high: 'border-rose-100 bg-rose-50 text-rose-700',

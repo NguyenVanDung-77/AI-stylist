@@ -24,7 +24,7 @@ export default function Onboarding() {
         setError('');
         
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/onboarding', {
+            const res = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/auth/onboarding', {
                 gender, birthYear
             }, {
                 headers: { Authorization: `Bearer ${token}` }

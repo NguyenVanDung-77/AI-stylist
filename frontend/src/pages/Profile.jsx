@@ -51,7 +51,7 @@ export default function Profile() {
             birthYear: user.birthYear || 2000,
             birthDate: user.birthDate || ''
         });
-        axios.get('http://localhost:5000/api/profile', {
+        axios.get('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/profile', {
             headers: { Authorization: `Bearer ${token}` }
         }).then(res => {
             setStyleProfile(prev => ({ ...prev, ...(res.data.styleProfile || {}) }));
@@ -83,7 +83,7 @@ export default function Profile() {
         setError('');
         setSuccess('');
         try {
-            const res = await axios.put('http://localhost:5000/api/auth/profile', formData, {
+            const res = await axios.put('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/auth/profile', formData, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             updateUser(res.data.user);
@@ -102,7 +102,7 @@ export default function Profile() {
         setError('');
         setSuccess('');
         try {
-            const res = await axios.put('http://localhost:5000/api/auth/change-password', passwordData, {
+            const res = await axios.put('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/auth/change-password', passwordData, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setSuccess(res.data.message || 'Đổi mật khẩu thành công.');
@@ -121,7 +121,7 @@ export default function Profile() {
         setError('');
         setSuccess('');
         try {
-            const res = await axios.put('http://localhost:5000/api/profile/style', styleProfile, {
+            const res = await axios.put('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/profile/style', styleProfile, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setStyleProfile(prev => ({ ...prev, ...res.data.styleProfile }));
@@ -140,7 +140,7 @@ export default function Profile() {
         setError('');
         setSuccess('');
         try {
-            const res = await axios.put('http://localhost:5000/api/profile/body', bodyProfile, {
+            const res = await axios.put('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/profile/body', bodyProfile, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setBodyProfile(prev => ({ ...prev, ...res.data.bodyProfile }));

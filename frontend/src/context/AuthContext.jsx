@@ -18,7 +18,7 @@ export const AuthProvider = ({ children }) => {
                 if (parsedUser) {
                     setToken(storedToken);
                     setUser(parsedUser);
-                    axios.get('http://localhost:5000/api/auth/me', {
+                    axios.get('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/auth/me', {
                         headers: { Authorization: `Bearer ${storedToken}` }
                     }).then((res) => {
                         setUser(res.data.user);
@@ -60,7 +60,7 @@ export const AuthProvider = ({ children }) => {
 
     const refreshUser = async () => {
         if (!token) return null;
-        const res = await axios.get('http://localhost:5000/api/auth/me', {
+        const res = await axios.get('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/auth/me', {
             headers: { Authorization: `Bearer ${token}` }
         });
         updateUser(res.data.user);

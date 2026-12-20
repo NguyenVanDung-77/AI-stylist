@@ -112,7 +112,7 @@ export default function ColorHarmony() {
         setLoading(true);
         setError(null);
         try {
-            const res = await axios.get('http://localhost:5000/api/wardrobe', {
+            const res = await axios.get('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/wardrobe', {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setItems(res.data.items || []);
@@ -132,7 +132,7 @@ export default function ColorHarmony() {
         setChecking(true);
         setError(null);
         try {
-            const res = await axios.post('http://localhost:5000/api/color/harmony', {
+            const res = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/color/harmony', {
                 firstItemId: firstId,
                 secondItemId: secondId
             }, {

@@ -4,7 +4,7 @@ import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { AlertCircle, BarChart3, Gauge, Loader, Palette, RefreshCw, Shirt, Sparkles, ThermometerSun } from 'lucide-react';
 
-const API = 'http://localhost:5000/api';
+const API = 'https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api';
 
 const labelMap = {
     Tops: 'Áo',

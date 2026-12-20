@@ -94,7 +94,7 @@ export default function Wardrobe() {
                 page: nextPage,
                 limit: pagination.limit
             };
-            const res = await axios.get('http://localhost:5000/api/wardrobe', {
+            const res = await axios.get('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/wardrobe', {
                 headers: { Authorization: `Bearer ${token}` },
                 params
             });
@@ -157,7 +157,7 @@ export default function Wardrobe() {
         setSaving(true);
         setError(null);
         try {
-            const res = await axios.put(`http://localhost:5000/api/wardrobe/${selectedItem._id}`, editForm, {
+            const res = await axios.put(`https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/wardrobe/${selectedItem._id}`, editForm, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             const updatedItem = res.data.item;
@@ -175,7 +175,7 @@ export default function Wardrobe() {
         if (e) e.stopPropagation();
         if (!window.confirm(t('wardrobe.deleteConfirm'))) return;
         try {
-            await axios.delete(`http://localhost:5000/api/wardrobe/${id}`, {
+            await axios.delete(`https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/wardrobe/${id}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setItems(items.filter(item => item._id !== id));
@@ -192,7 +192,7 @@ export default function Wardrobe() {
     const handleFavorite = async (item, e) => {
         if (e) e.stopPropagation();
         try {
-            const res = await axios.put(`http://localhost:5000/api/wardrobe/${item._id}/favorite`, {
+            const res = await axios.put(`https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/wardrobe/${item._id}/favorite`, {
                 isFavorite: !item.isFavorite
             }, {
                 headers: { Authorization: `Bearer ${token}` }

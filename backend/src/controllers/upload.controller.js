@@ -274,7 +274,7 @@ const uploadImages = async (req, res) => {
 
         for (const file of req.files) {
             try {
-                const localImageUrl = `http://localhost:5000/uploads/${file.filename}`;
+                const localImageUrl = `https://site--ai-stylist-backend--2dnl9v6txccw.code.run/uploads/${file.filename}`;
                 const colors = hex_color ? [hex_color] : [];
                 let imageHash;
 

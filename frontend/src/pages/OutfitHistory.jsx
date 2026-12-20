@@ -19,7 +19,7 @@ export default function OutfitHistory() {
         setLoading(true);
         setError('');
         try {
-            const res = await axios.get('http://localhost:5000/api/recommendation/history', { headers: authHeaders });
+            const res = await axios.get('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/recommendation/history', { headers: authHeaders });
             setHistory(res.data.outfits || []);
         } catch (err) {
             setError(err.response?.data?.error || 'Không thể tải lịch sử outfit.');
@@ -38,7 +38,7 @@ export default function OutfitHistory() {
 
     const markWorn = async (id) => {
         try {
-            const res = await axios.put(`http://localhost:5000/api/recommendation/history/${id}/worn`, {}, { headers: authHeaders });
+            const res = await axios.put(`https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/recommendation/history/${id}/worn`, {}, { headers: authHeaders });
             setHistory(prev => prev.map(item => item._id === id ? res.data.outfit : item));
         } catch (err) {
             setError(err.response?.data?.error || 'Không thể đánh dấu đã mặc.');
@@ -47,7 +47,7 @@ export default function OutfitHistory() {
 
     const toggleFavorite = async (item) => {
         try {
-            const res = await axios.put(`http://localhost:5000/api/recommendation/history/${item._id}/favorite`, {
+            const res = await axios.put(`https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/recommendation/history/${item._id}/favorite`, {
                 isFavorite: !item.isFavorite
             }, { headers: authHeaders });
             setHistory(prev => prev.map(historyItem => historyItem._id === item._id ? res.data.outfit : historyItem));
@@ -59,7 +59,7 @@ export default function OutfitHistory() {
     const deleteHistory = async (id) => {
         if (!window.confirm('Xoá outfit này khỏi lịch sử?')) return;
         try {
-            await axios.delete(`http://localhost:5000/api/recommendation/history/${id}`, { headers: authHeaders });
+            await axios.delete(`https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/recommendation/history/${id}`, { headers: authHeaders });
             setHistory(prev => prev.filter(item => item._id !== id));
         } catch (err) {
             setError(err.response?.data?.error || 'Không thể xoá outfit.');

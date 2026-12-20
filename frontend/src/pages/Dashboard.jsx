@@ -29,7 +29,7 @@ export default function Dashboard() {
         if (!token) return;
         setAnalyticsLoading(true);
         try {
-            const res = await axios.get('http://localhost:5000/api/wardrobe/analytics', {
+            const res = await axios.get('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/wardrobe/analytics', {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setAnalytics(res.data.analytics);

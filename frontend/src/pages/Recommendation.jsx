@@ -379,7 +379,7 @@ export default function Recommendation() {
         setShowFeedbackReasons(false);
         setSelectedRating(0);
         try {
-            const res = await axios.post('http://localhost:5000/api/recommendation/generate', {
+            const res = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/recommendation/generate', {
                 occasion: finalOccasion,
                 customOccasion: detail,
                 weatherCity: location.city,
@@ -411,7 +411,7 @@ export default function Recommendation() {
         setMessage('');
         try {
             const itemIds = [outfit.top, outfit.bottom, outfit.shoes].filter(Boolean).map(item => item._id);
-            const res = await axios.post('http://localhost:5000/api/recommendation/save', {
+            const res = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/recommendation/save', {
                 itemIds,
                 occasion: finalOccasionText || occasion || 'Hằng ngày',
                 source,
@@ -435,7 +435,7 @@ export default function Recommendation() {
         setFeedbackLoading(true);
         setFeedbackMessage('');
         try {
-            const res = await axios.post('http://localhost:5000/api/recommendation/feedback', {
+            const res = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/recommendation/feedback', {
                 itemIds,
                 occasion: finalOccasionText || occasion || outfit.occasion || 'Hang ngay',
                 feedbackType,
@@ -463,7 +463,7 @@ export default function Recommendation() {
         setErrorAction(null);
         setMessage('');
         try {
-            await axios.post('http://localhost:5000/api/wear-logs', {
+            await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/wear-logs', {
                 itemIds,
                 wornDate: new Date().toISOString(),
                 occasion: finalOccasionText || occasion || 'Hằng ngày',
@@ -499,7 +499,7 @@ export default function Recommendation() {
         setMessage('');
 
         try {
-            const res = await axios.post('http://localhost:5000/api/recommendation/replace', {
+            const res = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/recommendation/replace', {
                 currentItemIds,
                 target,
                 occasion: occasion || customOccasion.trim() || outfit.occasion || 'Hang ngay',

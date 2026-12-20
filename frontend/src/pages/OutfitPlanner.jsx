@@ -89,7 +89,7 @@ export default function OutfitPlanner() {
         if (!soft) setLoading(true);
         setError('');
         try {
-            const res = await axios.get('http://localhost:5000/api/recommendation/plans', { headers: authHeaders });
+            const res = await axios.get('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/recommendation/plans', { headers: authHeaders });
             setPlans(res.data.plans || []);
         } catch (err) {
             setError(err.response?.data?.error || 'Không thể tải kế hoạch outfit.');
@@ -124,7 +124,7 @@ export default function OutfitPlanner() {
         setError('');
         setMessage('');
         try {
-            const res = await axios.post('http://localhost:5000/api/recommendation/plans', {
+            const res = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/recommendation/plans', {
                 title,
                 scheduledAt: new Date(scheduledAt).toISOString(),
                 occasion,
@@ -147,7 +147,7 @@ export default function OutfitPlanner() {
     const refreshPlan = async (id) => {
         setError('');
         try {
-            const res = await axios.post(`http://localhost:5000/api/recommendation/plans/${id}/refresh`, {}, { headers: authHeaders });
+            const res = await axios.post(`https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/recommendation/plans/${id}/refresh`, {}, { headers: authHeaders });
             setPlans(prev => prev.map(plan => plan._id === id ? res.data.plan : plan));
             setMessage('Đã cập nhật dự báo và outfit.');
         } catch (err) {
@@ -158,7 +158,7 @@ export default function OutfitPlanner() {
     const deletePlan = async (id) => {
         if (!window.confirm('Xoá kế hoạch outfit này?')) return;
         try {
-            await axios.delete(`http://localhost:5000/api/recommendation/plans/${id}`, { headers: authHeaders });
+            await axios.delete(`https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/recommendation/plans/${id}`, { headers: authHeaders });
             setPlans(prev => prev.filter(plan => plan._id !== id));
         } catch (err) {
             setError(err.response?.data?.error || 'Không thể xoá kế hoạch.');

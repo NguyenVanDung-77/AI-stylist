@@ -98,7 +98,7 @@ export default function UploadBox() {
         formData.append('image', file);
 
         try {
-            const response = await axios.post('http://localhost:5000/api/upload/analyze', formData, {
+            const response = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/upload/analyze', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                     Authorization: `Bearer ${token}`
@@ -188,7 +188,7 @@ export default function UploadBox() {
         formData.append('metadata_source', entry.source === 'groq' ? 'imported' : 'manual');
 
         try {
-            const response = await axios.post('http://localhost:5000/api/upload', formData, {
+            const response = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/upload', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                     Authorization: `Bearer ${token}`

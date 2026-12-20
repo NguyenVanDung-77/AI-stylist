@@ -42,7 +42,7 @@ export function WeatherProvider({ children }) {
         setLoading(true);
         setError('');
         try {
-            const res = await axios.get('http://localhost:5000/api/weather/current', {
+            const res = await axios.get('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/weather/current', {
                 headers: { Authorization: `Bearer ${token}` },
                 params: {
                     city: nextLocation.city,

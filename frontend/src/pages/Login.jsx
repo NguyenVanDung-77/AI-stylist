@@ -97,7 +97,7 @@ export default function Login() {
         setGoogleLoading(true);
 
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/google', { credential });
+            const res = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/auth/google', { credential });
             login(res.data.user, res.data.token);
             navigate('/dashboard');
         } catch (err) {
@@ -155,7 +155,7 @@ export default function Login() {
 
         try {
             if (mode === 'login') {
-                const res = await axios.post('http://localhost:5000/api/auth/login', {
+                const res = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/auth/login', {
                     email: formData.email,
                     password: formData.password
                 });
@@ -165,7 +165,7 @@ export default function Login() {
             }
 
             if (mode === 'register') {
-                const res = await axios.post('http://localhost:5000/api/auth/register', {
+                const res = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/auth/register', {
                     name: formData.name,
                     email: formData.email,
                     password: formData.password
@@ -176,14 +176,14 @@ export default function Login() {
             }
 
             if (mode === 'forgot') {
-                const res = await axios.post('http://localhost:5000/api/auth/forgot-password', { email: formData.email });
+                const res = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/auth/forgot-password', { email: formData.email });
                 setMessage(res.data.message);
                 setMode('reset');
                 return;
             }
 
             if (mode === 'reset') {
-                const res = await axios.post('http://localhost:5000/api/auth/reset-password', {
+                const res = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/auth/reset-password', {
                     resetCode: formData.resetCode,
                     newPassword: formData.newPassword
                 });

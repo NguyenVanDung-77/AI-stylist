@@ -4,7 +4,7 @@ import axios from 'axios';
 import { AlertTriangle, BarChart3, Lightbulb, Loader, RefreshCw, ShoppingBag, Sparkles, TrendingUp } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-const API = 'http://localhost:5000/api';
+const API = 'https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api';
 
 const toneClasses = {
     pink: 'bg-pink-50 text-pink-600',

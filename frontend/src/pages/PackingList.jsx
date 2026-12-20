@@ -175,7 +175,7 @@ export default function PackingList() {
         setLoading(true);
         setError('');
         try {
-            const res = await axios.post('http://localhost:5000/api/packing/generate', {
+            const res = await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/packing/generate', {
                 destination,
                 customDestination,
                 days,

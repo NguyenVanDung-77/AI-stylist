@@ -112,7 +112,7 @@ export default function AdminDashboard() {
         setLoading(true);
         setError('');
         try {
-            const res = await axios.get('http://localhost:5000/api/admin/dashboard', { headers: authHeaders });
+            const res = await axios.get('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/admin/dashboard', { headers: authHeaders });
             setDashboard(res.data);
         } catch (err) {
             setError(err.response?.data?.error || t('admin.accessDenied'));
@@ -125,7 +125,7 @@ export default function AdminDashboard() {
         setUsersLoading(true);
         try {
             const params = Object.fromEntries(Object.entries(nextFilters).filter(([, value]) => value));
-            const res = await axios.get('http://localhost:5000/api/admin/users', { headers: authHeaders, params });
+            const res = await axios.get('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/admin/users', { headers: authHeaders, params });
             setUsers(res.data.users || []);
         } catch (err) {
             setError(err.response?.data?.error || t('admin.accessDenied'));
@@ -136,7 +136,7 @@ export default function AdminDashboard() {
 
     const fetchTaxonomies = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/admin/taxonomies', { headers: authHeaders });
+            const res = await axios.get('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/admin/taxonomies', { headers: authHeaders });
             setTaxonomies(res.data.taxonomies || []);
         } catch (err) {
             setError(err.response?.data?.error || t('admin.accessDenied'));
@@ -146,7 +146,7 @@ export default function AdminDashboard() {
     const fetchServiceStatus = async (refresh = false) => {
         setServicesLoading(true);
         try {
-            const res = await axios.get('http://localhost:5000/api/admin/service-status', {
+            const res = await axios.get('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/admin/service-status', {
                 headers: authHeaders,
                 params: refresh ? { refresh: 'true' } : undefined
             });
@@ -176,7 +176,7 @@ export default function AdminDashboard() {
     const patchUser = async (id, path, payload) => {
         setError('');
         try {
-            const res = await axios.put(`http://localhost:5000/api/admin/users/${id}/${path}`, payload, { headers: authHeaders });
+            const res = await axios.put(`https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/admin/users/${id}/${path}`, payload, { headers: authHeaders });
             setUsers(prev => prev.map(item => item._id === id ? res.data.user : item));
             if (user?._id === id) updateUser(res.data.user);
             fetchDashboard();
@@ -195,7 +195,7 @@ export default function AdminDashboard() {
 
         setError('');
         try {
-            await axios.put(`http://localhost:5000/api/admin/users/${item._id}/password`, {
+            await axios.put(`https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/admin/users/${item._id}/password`, {
                 newPassword: nextPassword
             }, { headers: authHeaders });
             alert('Đã đổi mật khẩu user');
@@ -208,7 +208,7 @@ export default function AdminDashboard() {
         e.preventDefault();
         setError('');
         try {
-            await axios.post('http://localhost:5000/api/admin/taxonomies', {
+            await axios.post('https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/admin/taxonomies', {
                 type: selectedTaxonomyType,
                 code: taxonomyForm.code,
                 label: { vi: taxonomyForm.labelVi },
@@ -224,7 +224,7 @@ export default function AdminDashboard() {
     const toggleTaxonomy = async (taxonomy) => {
         setError('');
         try {
-            const res = await axios.put(`http://localhost:5000/api/admin/taxonomies/${taxonomy._id}`, {
+            const res = await axios.put(`https://site--ai-stylist-backend--2dnl9v6txccw.code.run/api/admin/taxonomies/${taxonomy._id}`, {
                 isActive: !taxonomy.isActive
             }, { headers: authHeaders });
             setTaxonomies(prev => prev.map(item => item._id === taxonomy._id ? res.data.taxonomy : item));
